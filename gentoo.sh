@@ -35,16 +35,16 @@ echo 'sys-kernel/installkernel dracut grub' | tee /etc/portage/package.use/insta
 emerge sys-kernel/installkernel
 echo 'USE="dist-kernel networkmanager"' >> /etc/portage/make.conf
 emerge sys-kernel/gentoo-kernel-bin
-emerge sys-fs/genfstab
+emerge -g sys-fs/genfstab
 echo gentoo > /etc/hostname
-emerge net-misc/networkmanager
+emerge -g net-misc/networkmanager
 rc-update add NetworkManager default
-emerge app-admin/sysklogd
+emerge -g app-admin/sysklogd
 rc-update add sysklogd default
-emerge sys-process/cronie
+emerge -g sys-process/cronie
 rc-update add cronie default
-emerge sys-apps/mlocate
-emerge net-misc/chrony
+emerge -g sys-apps/mlocate
+emerge -g net-misc/chrony
 rc-update add chronyd default
 emerge sys-fs/dosfstools
 emerge sys-fs/ntfs3g
@@ -52,12 +52,12 @@ emerge sys-fs/btrfs-progs
 emerge sys-fs/e2fsprogs
 emerge sys-block/io-scheduler-udev-rules
 echo 'GRUB_PLATFORMS="efi-64"' >> /etc/portage/make.conf
-emerge sys-boot/grub
+emerge -g sys-boot/grub
 grub-install --efi-directory=/efi
 grub-mkconfig -o /boot/grub/grub.cfg
-emerge media-video/pipewire media-video/wireplumber
-emerge kde-plasma/plasma-meta gui-apps/sddm
-emerge gui-libs/display-manager-init
+emerge -g media-video/pipewire media-video/wireplumber
+emerge -g kde-plasma/plasma-meta gui-apps/sddm
+emerge -g gui-libs/display-manager-init
 sed -i 's/^DISPLAYMANAGER=".*"/DISPLAYMANAGER="sddm"/' /etc/conf.d/display-manager
 rc-update add display-manager default
 emerge app-portage/gentoolkit

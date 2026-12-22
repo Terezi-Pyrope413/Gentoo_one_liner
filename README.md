@@ -4,11 +4,13 @@ feel free to edit as much as you feel, I made it so I don't have to do long inst
 
 # ===HOW TO USE===
 
-## Relevant info down below!
-
 To run the script type: bash gentoo.sh
 
 You get the script by git cloning this repository: git clone https://github.com/Terezi-Pyrope413/Gentoo_one_liner
+
+I'll mention it again but because I don't make a user for you, your only user will be root, if you look at the script
+y'know because it's open source, you'll see the the password is root as well, obviously change it, add a user with
+useradd -mG wheel -s /bin/bash yourname
 
 You have to be in UEFI, the disk will be labeled as GPT and an EFI partition will be created
 change it if you don't like it that way, I'm simply catering to my own needs
@@ -24,4 +26,27 @@ I didn't set one for you because why would I?
 
 If it doesn't work and you're sure you did everything right, leave an angry comment, maybe I'll try to fix your issue
 
-yeeah
+## TLDR
+
+CLONE TO SYSTEM VIA: git clone https://github.com/Terezi-Pyrope413/Gentoo_one_liner
+
+MUST BE ON UEFI WITH GPT DISK LABEL AND SDA DISKS, MODIFY SCRIPT IF INCORRECT TO YOU
+
+COMES WITH KDE PLASMA AND SDDM, NO USER SO NEED TO alt+ctrl+f1 OR OTHER F BUTTONS TO SWITCH TO TTY
+
+USERNAME: root
+PASSWORD: root
+
+ADD -g TO 'emerge package-type/package' IF WANT BINARY PACKAGES VERY FAST
+
+SOME STUFF WILL COMPILE ANYWAY SO BEWARE
+
+ADD USER VIA: useradd -mG wheel -s /bin/bash yourname
+
+FASTFETCH: emerge --ask app-misc/fastfetch
+
+HYFETCH: emerge --ask app-misc/hyfetch
+
+OPENRC NO SYSTEMD
+
+FOR MORE INQUIRIES ON GENTOO STOP READING IMMEDIATLY AND VISIT THEIR WIKI

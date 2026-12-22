@@ -64,7 +64,7 @@ rc-update add display-manager default
 emerge app-portage/gentoolkit
 EOF
 genfstab -U /mnt/gentoo >> /mnt/gentoo/etc/fstab
-arch-chroot /mnt/gentoo passwd
+echo 'root:root' | arch-chroot /mnt/gentoo chpasswd
 cd
 umount -R /mnt/gentoo
 reboot

@@ -1,3 +1,4 @@
+#!/bin/bash
 parted -s /dev/sda \
   mklabel gpt \
   mkpart EFI fat32 2MiB 1028MiB \

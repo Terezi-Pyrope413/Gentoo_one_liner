@@ -15,7 +15,7 @@ mkdir -p /mnt/gentoo/efi && \
 mount /dev/sda1 /mnt/gentoo/efi && \
 chronyd -q && \
 cd /mnt/gentoo && \
-links https://www.gentoo.org/downloads/amd64/#stages && tar xpf stage3-*.tar.xz --xattrs-include='*.*' --numeric-owner -C /mnt/gentoo && sed -i 's/^COMMON_FLAGS=.*/COMMON_FLAGS="-march=native -O2 -pipe"/' /mnt/gentoo/etc/portage/make.conf && echo 'MAKEOPTS="-j6"' >> /mnt/gentoo/etc/portage/make.conf && cp --dereference /etc/resolv.conf /mnt/gentoo/etc/ && arch-chroot /mnt/gentoo <<'EOF'
+wget https://distfiles.gentoo.org/releases/amd64/autobuilds/20261220T170102Z/stage3-amd64-desktop-openrc-20261220T170102Z.tar.xz && tar xpf stage3-*.tar.xz --xattrs-include='*.*' --numeric-owner -C /mnt/gentoo && sed -i 's/^COMMON_FLAGS=.*/COMMON_FLAGS="-march=native -O2 -pipe"/' /mnt/gentoo/etc/portage/make.conf && echo 'MAKEOPTS="-j6"' >> /mnt/gentoo/etc/portage/make.conf && cp --dereference /etc/resolv.conf /mnt/gentoo/etc/ && arch-chroot /mnt/gentoo <<'EOF'
 export PS1="(You are in chroot) ${PS1}"
 emerge-webrsync
 eselect profile set default/linux/amd64/23.0/desktop/plasma

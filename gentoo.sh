@@ -54,7 +54,7 @@ emerge sys-fs/e2fsprogs
 emerge sys-block/io-scheduler-udev-rules
 echo 'GRUB_PLATFORMS="efi-64"' >> /etc/portage/make.conf
 emerge sys-boot/grub
-grub-install --efi-directory=/efi
+grub-install --efi-directory=/efi --removable
 grub-mkconfig -o /boot/grub/grub.cfg
 emerge media-video/pipewire media-video/wireplumber
 emerge -g kde-plasma/plasma-meta gui-apps/sddm

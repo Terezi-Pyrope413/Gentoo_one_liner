@@ -60,12 +60,25 @@ grub-install --efi-directory=/efi --removable
 grub-mkconfig -o /boot/grub/grub.cfg
 emerge media-video/pipewire media-video/wireplumber
 emerge -g kde-plasma/plasma-meta gui-apps/sddm
+emerge -g x11-terms/kitty
+emerge www-client/firefox-bin
 emerge gui-libs/display-manager-init
 sed -i 's/^DISPLAYMANAGER=".*"/DISPLAYMANAGER="sddm"/' /etc/conf.d/display-manager
 rc-update add display-manager default
 emerge app-portage/gentoolkit
+emerge app-crypt/gnupg
+emerge -g app-editors/vim
+emerge -g app-misc/gentoo
+emerge net-misc/curl
+emerge net-misc/wget
+emerge -g dev-vcs/git
+emerge -g app-containers/docker app-containers/docker-compose
+useradd -mG wheel user
+echo 'user:user' | chpasswd
+cd /home/user/Downloads
+touch 'Change username and password!'
 EOF
-genfstab -U /mnt/gentoo >> /mnt/gentoo/etc/fstab
+genfstab -U /mnt/gentoo > /mnt/gentoo/etc/fstab
 echo 'root:root' | arch-chroot /mnt/gentoo chpasswd
 cd
 umount -R /mnt/gentoo

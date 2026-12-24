@@ -16,7 +16,7 @@ mkdir -p /mnt/gentoo/efi
 mount /dev/sda1 /mnt/gentoo/efi 
 chronyd -q 
 cd /mnt/gentoo 
-wget https://distfiles.gentoo.org/releases/amd64/autobuilds/20261220T170102Z/stage3-amd64-openrc-20261220T170102Z.tar.xz&& tar xpf stage3-*.tar.xz --xattrs-include='*.*' --numeric-owner -C /mnt/gentoo && sed -i 's/^COMMON_FLAGS=.*/COMMON_FLAGS="-march=native -O2 -pipe"/' /mnt/gentoo/etc/portage/make.conf && echo 'MAKEOPTS="-j6"' >> /mnt/gentoo/etc/portage/make.conf && cp --dereference /etc/resolv.conf /mnt/gentoo/etc/ && arch-chroot /mnt/gentoo <<'EOF'
+curl -fOSL https://distfiles.gentoo.org/releases/amd64/autobuilds/current-stage3-amd64-openrc/$(curl -fsSL https://distfiles.gentoo.org/releases/amd64/autobuilds/current-stage3-amd64-openrc/latest-stage3-amd64-openrc.txt | grep -Eom1 '[^ ]*stage3[^ ]*\.xz') && tar xpf stage3-*.tar.xz --xattrs-include='*.*' --numeric-owner -C /mnt/gentoo && sed -i 's/^COMMON_FLAGS=.*/COMMON_FLAGS="-march=native -O2 -pipe"/' /mnt/gentoo/etc/portage/make.conf && echo 'MAKEOPTS="-j6"' >> /mnt/gentoo/etc/portage/make.conf && cp --dereference /etc/resolv.conf /mnt/gentoo/etc/ && arch-chroot /mnt/gentoo <<'EOF'
 set -e
 export PS1="(You are in chroot) ${PS1}"
 emerge-webrsync

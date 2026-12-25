@@ -1,4 +1,4 @@
---DO NOT RUN UNLESS YOU'RE INSTALLING DO NOT RUN IT'LL WIPE EVERYTHING--
+# --DO NOT RUN UNLESS YOU'RE INSTALLING DO NOT RUN IT'LL WIPE EVERYTHING--
 
 It may get outdated at some point if the mighty gentoo team changes stuff like a profile version so look out for that
 feel free to edit as much as you feel, I made it so I don't have to do long installs for my stuff
